@@ -1,0 +1,8 @@
+{
+  "name": "LOKAWARGA · Portal RT 03 / RW 05 Harapan Mulya",
+  "description": "Portal digital tata kelola warga, database keluarga, iuran bulanan, keuangan, layanan surat, 6 pilar kesejahteraan, dan agenda kerja RT 03 / RW 05 Harapan Mulya, Kota Cirebon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

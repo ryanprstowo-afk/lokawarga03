@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Portal LOKAWARGA • RT 03 RW 05 Harapan Mulya</title>
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+              950: '#022c22',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom scrollbar & touch feel untuk pengalaman app-like */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #e2e8f0;
+    }
+
+    /* Pola titik-titik dekoratif pada Hero Banner */
+    .bg-dot-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+    }
+
+    /* Animasi Bottom Sheet Modal */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-sheet {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-hidden .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .modal-hidden .modal-sheet {
+      transform: translateY(100%);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Container Utama Mobile-First (App Frame) -->
+  <div class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-2xl relative flex flex-col justify-between overflow-x-hidden">
+    
+    <!-- ================= HERO BANNER ATAS ================= -->
+    <div>
+      <header class="relative bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 text-white pt-6 pb-20 px-5 overflow-hidden">
+        <!-- Pola Titik Dekoratif -->
+        <div class="absolute inset-0 bg-dot-pattern opacity-80 pointer-events-none"></div>
+        <!-- Cahaya Ambient Halus -->
+        <div class="absolute -right-12 -top-12 w-48 h-48 bg-emerald-400/25 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-10 bottom-4 w-36 h-36 bg-teal-300/20 rounded-full blur-xl pointer-events-none"></div>
+
+        <!-- Baris Atas: Badge Wilayah / Instansi -->
+        <div class="relative z-10 flex items-center justify-between gap-2 mb-5">
+          <div class="inline-flex items-center gap-2 bg-white/95 text-emerald-950 px-3.5 py-1.5 rounded-full shadow-sm">
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center">
+              <i data-lucide="home" class="w-3 h-3"></i>
+            </span>
+            <span class="text-xs font-bold tracking-tight">LOKAWARGA • RT 03 RW 05 Harapan Mulya</span>
+          </div>
+        </div>
+
+        <!-- Konten Hero: Teks Ajakan & Ilustrasi Komunitas -->
+        <div class="relative z-10 grid grid-cols-12 items-center gap-2">
+          <div class="col-span-7 pr-1">
+            <h1 class="text-[22px] leading-[1.2] font-extrabold tracking-tight uppercase">
+              WARGA SEJAHTERA
+              <span class="block font-medium text-emerald-100 text-lg normal-case mt-0.5">dimulai dari Lingkungan</span>
+            </h1>
+            <p class="text-[11px] leading-relaxed text-emerald-100/90 mt-2 font-medium">
+              Administrasi, Transparansi Keuangan & Layanan Mandiri Warga.
+            </p>
+            <div class="mt-3 inline-flex items-center gap-1.5 bg-emerald-950/35 border border-emerald-400/30 px-3 py-1 rounded-full backdrop-blur-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+              <span class="text-[11px] font-semibold text-emerald-50">Portal Digital Warga</span>
+            </div>
+          </div>
+
+          <!-- Ilustrasi Vektor SVG: Kebersamaan & Digitalisasi Kampung -->
+          <div class="col-span-5 flex justify-end">
+            <svg viewBox="0 0 180 175" class="w-36 h-36 drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi Digitalisasi Warga LOKAWARGA">
+              <!-- Lingkaran Latar -->
+              <circle cx="95" cy="90" r="68" fill="#10B981" fill-opacity="0.28"/>
+              <circle cx="95" cy="90" r="52" fill="#ECFDF5" fill-opacity="0.16"/>
+              
+              <!-- Siluet Rumah / Balai Warga -->
+              <path d="M52 72L95 42L138 72V122H52V72Z" fill="#064E3B" fill-opacity="0.45"/>
+              <path d="M46 74L95 40L144 74" stroke="#A7F3D0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              
+              <!-- Smartphone / Aplikasi LOKAWARGA di Tengah -->
+              <rect x="72" y="64" width="46" height="78" rx="10" fill="#FFFFFF" stroke="#065F46" stroke-width="3"/>
+              <rect x="88" y="69" width="14" height="3" rx="1.5" fill="#CBD5E1"/>
+              <!-- Elemen UI di dalam layar HP -->
+              <rect x="78" y="77" width="34" height="16" rx="4" fill="#10B981"/>
+              <circle cx="85" cy="85" r="3" fill="#FFFFFF"/>
+              <rect x="91" y="83" width="16" height="4" rx="2" fill="#D1FAE5"/>
+              <rect x="78" y="98" width="34" height="8" rx="3" fill="#F1F5F9"/>
+              <rect x="78" y="110" width="22" height="8" rx="3" fill="#F1F5F9"/>
+              <circle cx="106" cy="114" r="5" fill="#F59E0B"/>
+
+              <!-- Figur Warga Kiri -->
+              <circle cx="44" cy="96" r="11" fill="#FDE68A"/>
+              <path d="M26 138C26 123.641 34.0589 114 44 114C53.9411 114 62 123.641 62 138" fill="#34D399"/>
+              
+              <!-- Figur Warga Kanan -->
+              <circle cx="144" cy="98" r="10.5" fill="#FCD34D"/>
+              <path d="M127 138C127 124.5 134.5 115 144 115C153.5 115 161 124.5 161 138" fill="#6EE7B7"/>
+
+              <!-- Badge Centang Terverifikasi -->
+              <circle cx="122" cy="64" r="12" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5"/>
+              <path d="M117.5 64L120.5 67L126.5 61" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================= MAIN CONTENT ================= -->
+      <main class="px-4 pb-8 space-y-4">
+        
+        <!-- 1. KARTU LOGIN UTAMA (Floating Card menumpuk banner) -->
+        <section class="relative z-20 -mt-12 bg-white rounded-3xl shadow-lg shadow-slate-200/80 border border-slate-100 p-5">
+          <div class="mb-4">
+            <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Masuk ke Portal Warga</h2>
+            <p class="text-xs text-slate-500 mt-1">Pilih opsi masuk sesuai peran Anda di lingkungan.</p>
+          </div>
+
+          <!-- Tombol Utama: Warga -->
+          <button 
+            type="button"
+            onclick="openModal('modal-warga')"
+            class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all duration-150 text-white font-bold text-sm py-3.5 px-4 rounded-2xl shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <i data-lucide="id-card" class="w-5 h-5 text-emerald-100"></i>
+            <span>Masuk sebagai Warga (No. KK / NIK)</span>
+          </button>
+
+          <!-- Pemisah Garis Tipis dengan Teks "atau" -->
+          <div class="relative flex py-3.5 items-center">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="flex-shrink mx-3 text-xs font-medium text-slate-400">atau</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+          </div>
+
+          <!-- Tombol Sekunder: Pengurus RT / Staf -->
+          <button 
+            type="button"
+            onclick="openModal('modal-pengurus')"
+            class="w-full bg-white hover:bg-emerald-50 active:scale-95 transition-all duration-150 text-emerald-700 font-bold text-sm py-3.5 px-4 rounded-2xl border-2 border-emerald-600/80 flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <i data-lucide="shield-user" class="w-5 h-5 text-emerald-600"></i>
+            <span>Masuk sebagai Pengurus RT / Staf</span>
+          </button>
+
+          <!-- Kotak Info / Pengumuman (Amber Alert Box) -->
+          <div class="mt-4 bg-amber-50 border border-amber-300/90 rounded-2xl p-3.5 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold text-amber-900 leading-snug">
+                Program 6 Pilar & Pemutakhiran Data KK
+              </h3>
+              <p class="text-[11.5px] leading-relaxed text-amber-800/95 mt-1">
+                Pendaftaran & pemutakhiran data KK untuk Program DAPUR, Tabungan Target, dan Arisan RT 03 sedang berjalan.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. KARTU AKSI SEKUNDER GELAP (Layanan Mandiri Warga) -->
+        <section class="bg-emerald-950 text-white rounded-3xl p-5 shadow-md relative overflow-hidden">
+          <!-- Aksen lingkaran halus di pojok -->
+          <div class="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-emerald-800/40 pointer-events-none"></div>
+          
+          <div class="relative z-10">
+            <span class="inline-block text-[11px] font-extrabold tracking-wider uppercase text-emerald-400">
+              LAYANAN MANDIRI WARGA
+            </span>
+            <h2 class="text-[17px] font-bold text-white leading-snug mt-1">
+              Warga baru atau butuh surat pengantar?
+            </h2>
+            
+            <div class="mt-2.5 flex items-center gap-2 text-xs text-emerald-100/90">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>Tanpa antre, langsung terhubung ke Sekretariat RT 03</span>
+            </div>
+
+            <button 
+              type="button"
+              onclick="openModal('modal-mandiri')"
+              class="mt-4 w-full bg-white hover:bg-emerald-50 active:scale-95 transition-all duration-150 text-emerald-900 font-bold text-sm py-3 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Ajukan Pendataan / Surat</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-700"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- 3. KARTU STATUS SISTEM -->
+        <section class="bg-white/90 border border-slate-200 rounded-3xl p-5 shadow-xs">
+          <div class="flex items-center gap-2 mb-3.5">
+            <div class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-xs font-extrabold tracking-wider uppercase text-emerald-700">
+              STATUS PORTAL LOKAWARGA
+            </h3>
+          </div>
+
+          <div class="divide-y divide-slate-100">
+            <!-- Status Item 1 -->
+            <div class="py-2.5 first:pt-0 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-slate-800">Layanan Surat & Administrasi KK</p>
+                  <p class="text-[11px] text-slate-400">Siap digunakan warga 24 jam</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
+                Aktif
+              </span>
+            </div>
+
+            <!-- Status Item 2 -->
+            <div class="py-2.5 last:pb-0 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-slate-800">Sinkronisasi Kas & 6 Pilar RT 03</p>
+                  <p class="text-[11px] text-slate-400">DAPUR, Tabungan & Arisan terhubung</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
+                Lancar
+              </span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- ================= FOOTER MINIMALIS ================= -->
+    <footer class="px-5 py-5 text-center border-t border-slate-200/70 bg-slate-100/70">
+      <p class="text-[11px] font-medium text-slate-500 leading-relaxed">
+        © 2026 <span class="font-bold text-slate-700">LOKAWARGA</span> (lokawarga.id)<br>
+        RT 03 RW 05 Harapan Mulya, Kota Cirebon
+      </p>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS / BOTTOM SHEET DRAWERS (INTERAKTIF)                            -->
+    <!-- ===================================================================== -->
+
+    <!-- MODAL 1: LOGIN WARGA -->
+    <div id="modal-warga" class="fixed inset-0 z-50 max-w-md mx-auto modal-hidden pointer-events-none flex items-end justify-center">
+      <div onclick="closeAllModals()" class="modal-backdrop fixed inset-0 max-w-md mx-auto bg-slate-900/50 backdrop-blur-xs"></div>
+      <div class="modal-sheet relative z-10 w-full bg-white rounded-t-3xl p-6 shadow-2xl pointer-events-auto">
+        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-5"></div>
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <i data-lucide="id-card" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Login Warga RT 03</h3>
+              <p class="text-xs text-slate-500">Masukkan 16 digit No. KK / NIK terdaftar</p>
+            </div>
+          </div>
+          <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form onsubmit="handleFormSubmit(event, 'Berhasil masuk ke Portal Warga! Mengalihkan ke dasbor keluarga...')" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor KK atau NIK</label>
+            <input type="text" inputmode="numeric" maxlength="16" required placeholder="Contoh: 3274031205880004" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+          </div>
+          <div>
+            <div class="flex justify-between items-center mb-1.5">
+              <label class="block text-xs font-bold text-slate-700">PIN Keamanan (6 Digit)</label>
+              <button type="button" onclick="showToast('Silakan hubungi Sekretaris RT 03 via WhatsApp untuk reset PIN.')" class="text-[11px] font-semibold text-emerald-600 hover:underline">Lupa PIN?</button>
+            </div>
+            <input type="password" inputmode="numeric" maxlength="6" required placeholder="••••••" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+          </div>
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all text-white font-bold text-sm py-3.5 rounded-2xl shadow-md shadow-emerald-600/20">
+            Masuk Sekarang
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 2: LOGIN PENGURUS RT / STAF -->
+    <div id="modal-pengurus" class="fixed inset-0 z-50 max-w-md mx-auto modal-hidden pointer-events-none flex items-end justify-center">
+      <div onclick="closeAllModals()" class="modal-backdrop fixed inset-0 max-w-md mx-auto bg-slate-900/50 backdrop-blur-xs"></div>
+      <div class="modal-sheet relative z-10 w-full bg-white rounded-t-3xl p-6 shadow-2xl pointer-events-auto">
+        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-5"></div>
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-950 text-emerald-400 flex items-center justify-center">
+              <i data-lucide="shield-user" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Akses Pengurus RT / Staf</h3>
+              <p class="text-xs text-slate-500">Panel administrasi & keuangan 6 Pilar</p>
+            </div>
+          </div>
+          <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form onsubmit="handleFormSubmit(event, 'Autentikasi Pengurus berhasil! Membuka Panel Pengurus RT 03...')" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Jabatan / Peran</label>
+            <select required class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+              <option value="ketua">Ketua RT 03 / RW 05</option>
+              <option value="sekretaris">Sekretaris & Admin Surat</option>
+              <option value="bendahara">Bendahara Kas & 6 Pilar</option>
+              <option value="koordinator">Koordinator DAPUR / Kader</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">ID Pengurus / No. WhatsApp</label>
+            <input type="text" required placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi / PIN Otorisasi</label>
+            <input type="password" required placeholder="Masukkan kata sandi pengurus" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+          </div>
+          <button type="submit" class="w-full bg-emerald-950 hover:bg-emerald-900 active:scale-95 transition-all text-white font-bold text-sm py-3.5 rounded-2xl shadow-md">
+            Masuk ke Panel Pengurus
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 3: LAYANAN MANDIRI WARGA (PENDATAAN / SURAT) -->
+    <div id="modal-mandiri" class="fixed inset-0 z-50 max-w-md mx-auto modal-hidden pointer-events-none flex items-end justify-center">
+      <div onclick="closeAllModals()" class="modal-backdrop fixed inset-0 max-w-md mx-auto bg-slate-900/50 backdrop-blur-xs"></div>
+      <div class="modal-sheet relative z-10 w-full bg-white rounded-t-3xl p-6 shadow-2xl pointer-events-auto max-h-[90vh] overflow-y-auto">
+        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-5"></div>
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Layanan Mandiri Warga</h3>
+              <p class="text-xs text-slate-500">Pengajuan cepat tanpa perlu login penuh</p>
+            </div>
+          </div>
+          <button onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form onsubmit="handleFormSubmit(event, 'Pengajuan terkirim! Notifikasi WhatsApp telah diteruskan ke Sekretariat RT 03.')" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Jenis Layanan</label>
+            <select required class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="kk-baru">Pendataan Warga Baru / Pindah Masuk KK</option>
+              <option value="surat-pengantar">Surat Pengantar RT/RW (KTP, KK, SKCK)</option>
+              <option value="surat-domisili">Surat Keterangan Domisili</option>
+              <option value="update-6pilar">Pemutakhiran Data Program 6 Pilar</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap Pemohon</label>
+            <input type="text" required placeholder="Sesuai KTP / KK" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp Aktif</label>
+            <input type="tel" required placeholder="Contoh: 0812xxxxxxxx" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Alamat Blok / No. Rumah & Keterangan</label>
+            <textarea rows="2" required placeholder="Contoh: Blok C No. 12 - Pengantar pembuatan KTP anak" class="w-full px-4 py-2.5 rounded-2xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all text-white font-bold text-sm py-3.5 rounded-2xl shadow-md shadow-emerald-600/20">
+            Kirim Pengajuan ke RT 03
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION (Pengganti alert bawaan browser) -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] w-[90%] max-w-sm bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 transition-all duration-300 opacity-0 -translate-y-6 pointer-events-none">
+      <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+      </div>
+      <p id="toast-message" class="text-xs font-semibold leading-snug"></p>
+    </div>
+
+  </div>
+
+  <script>
+    // Inisialisasi ikon Lucide
+    lucide.createIcons();
+
+    // Fungsi membuka modal bottom-sheet tertentu
+    function openModal(modalId) {
+      closeAllModals();
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.remove('modal-hidden', 'pointer-events-none');
+      }
+    }
+
+    // Fungsi menutup semua modal
+    function closeAllModals() {
+      const modals = document.querySelectorAll('[id^="modal-"]');
+      modals.forEach(m => {
+        m.classList.add('modal-hidden', 'pointer-events-none');
+      });
+    }
+
+    // Fungsi menampilkan notifikasi Toast halus
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+
+      toast.classList.remove('opacity-0', '-translate-y-6', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-6', 'pointer-events-none');
+      }, 3500);
+    }
+
+    // Simulasi submit form interaktif
+    function handleFormSubmit(event, successMessage) {
+      event.preventDefault();
+      closeAllModals();
+      event.target.reset();
+      showToast(successMessage);
+    }
+  </script>
+</body>
+</html>

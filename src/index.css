@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Jetpack Compose Material 3 Palette — LOKAWARGA Royal Navy & Gold + Emerald */
+    --md-primary: #0B3568;
+    --md-on-primary: #FFFFFF;
+    --md-primary-container: #D8E7FA;
+    --md-on-primary-container: #062145;
+    --md-secondary: #083B38;
+    --md-accent-gold: #F5A623;
+    --md-surface: #F2F5FA;
+    --md-surface-container: #FFFFFF;
+  }
+
+  .dark {
+    --md-primary: #6FA9F2;
+    --md-on-primary: #041E3F;
+    --md-primary-container: #0E3463;
+    --md-on-primary-container: #D8E7FA;
+    --md-surface: #09111C;
+    --md-surface-container: #101B2B;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--md-surface);
+    color: #0E1B2E;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark {
+    color: #ECF2FA;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+/* Jetpack Compose Material 3 Touch Ripple / Press Scale */
+.compose-pressable {
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms cubic-bezier(0.2, 0, 0, 1), box-shadow 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.compose-pressable:active {
+  transform: scale(0.975);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
